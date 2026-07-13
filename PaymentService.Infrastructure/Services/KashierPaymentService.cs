@@ -1,0 +1,99 @@
+﻿using Microsoft.Extensions.Options;
+using PaymentService.Application.Common.Configurations;
+using PaymentService.Application.DTOs.Kashier;
+using PaymentService.Application.DTOs.Requests;
+using PaymentService.Application.DTOs.Responses;
+using PaymentService.Application.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net.Http.Json;
+using System.Text;
+using System.Threading.Tasks;
+
+
+namespace PaymentService.Infrastructure.Services
+{
+    public class KashierPaymentService : IPaymentService
+    {
+        private readonly HttpClient _httpClient;
+        private readonly KashierSettings _settings;
+        public KashierPaymentService(HttpClient httpClient,IOptions<KashierSettings> options)
+        {
+            _httpClient = httpClient;
+            _settings = options.Value;
+
+            _httpClient.BaseAddress = new Uri(_settings.BaseUrl);
+        }
+        public async Task<CreatePaymentResponse> CreatePaymentAsync(CreatePaymentRequest request)
+        {
+            try
+            {
+                _httpClient.DefaultRequestHeaders.Clear();
+                if (string.IsNullOrWhiteSpace(_settings.SecretKey))
+                    throw new Exception("SecretKey is empty");
+
+                if (string.IsNullOrWhiteSpace(_settings.ApiKey))
+                    throw new Exception("ApiKey is empty");
+
+                if (string.IsNullOrWhiteSpace(_settings.MerchantId))
+                    throw new Exception("MerchantId is empty");
+
+                _httpClient.DefaultRequestHeaders.Add("Authorization", _settings.SecretKey);
+                _httpClient.DefaultRequestHeaders.Add("api-key", _settings.ApiKey);
+
+                var paymentRequest = new KashierPaymentSessionRequest
+                {
+                    PaymentType = "credit",
+                    // Amount = request.Amount,
+                    Amount = request.Amount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture),
+                    Currency = request.Currency,
+                    Order = request.OrderId.ToString(),
+                    MerchantId = _settings.MerchantId,
+                    MerchantRedirect = _settings.MerchantRedirect,
+
+                    Customer = new CustomerDto
+                    {
+                        Email = request.CustomerEmail,
+                        Reference = request.OrderId.ToString()
+                    }
+                };
+
+                var response = await _httpClient.PostAsJsonAsync("v3/payment/sessions", paymentRequest);
+
+
+
+
+                //if (!response.IsSuccessStatusCode)
+                //{
+                //    var error = await response.Content.ReadAsStringAsync();
+
+                //    return new CreatePaymentResponse
+                //    {
+                //        Success = false,
+                //        Message = error
+                //    };
+                //}
+                var responseBody = await response.Content.ReadAsStringAsync();
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    throw new Exception(responseBody);
+                }
+                var result = await response.Content.ReadFromJsonAsync<KashierPaymentSessionResponse>();
+
+
+                return new CreatePaymentResponse
+                {
+                    Success = true,
+                    PaymentUrl = result?.SessionUrl ?? "",
+                    Message = "Payment session created successfully."
+                };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.ToString());
+            }
+        }
+    }
+}

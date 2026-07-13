@@ -1,0 +1,293 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\work\\PaymentService\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{49E10785-254E-4BB3-A04F-5FE092110DDE}|PaymentService.Infrastructure\\PaymentService.Infrastructure.csproj|d:\\work\\paymentservice\\paymentservice.infrastructure\\services\\kashierpaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{49E10785-254E-4BB3-A04F-5FE092110DDE}|PaymentService.Infrastructure\\PaymentService.Infrastructure.csproj|solutionrelative:paymentservice.infrastructure\\services\\kashierpaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\dtos\\kashier\\kashierpaymentsessionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\dtos\\kashier\\kashierpaymentsessionrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF7564E5-EC91-4E4B-B419-166A329B9CE4}|PaymentService.Api\\PaymentService.Api.csproj|d:\\work\\paymentservice\\paymentservice.api\\controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF7564E5-EC91-4E4B-B419-166A329B9CE4}|PaymentService.Api\\PaymentService.Api.csproj|solutionrelative:paymentservice.api\\controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF7564E5-EC91-4E4B-B419-166A329B9CE4}|PaymentService.Api\\PaymentService.Api.csproj|d:\\work\\paymentservice\\paymentservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{FF7564E5-EC91-4E4B-B419-166A329B9CE4}|PaymentService.Api\\PaymentService.Api.csproj|solutionrelative:paymentservice.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\dtos\\kashier\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\dtos\\kashier\\customerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\dtos\\requests\\createpaymentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\dtos\\requests\\createpaymentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\common\\configurations\\kashiersettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\common\\configurations\\kashiersettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF7564E5-EC91-4E4B-B419-166A329B9CE4}|PaymentService.Api\\PaymentService.Api.csproj|d:\\work\\paymentservice\\paymentservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF7564E5-EC91-4E4B-B419-166A329B9CE4}|PaymentService.Api\\PaymentService.Api.csproj|solutionrelative:paymentservice.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\interfaces\\ipaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\interfaces\\ipaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\dtos\\kashier\\kashierpaymentsessionresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\dtos\\kashier\\kashierpaymentsessionresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\dtos\\responses\\createpaymentresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\dtos\\responses\\createpaymentresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2AF5012-3717-4D6C-9C07-FF0421CC6DD5}|PaymentService.Domain\\PaymentService.Domain.csproj|d:\\work\\paymentservice\\paymentservice.domain\\entities\\paymenttransaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2AF5012-3717-4D6C-9C07-FF0421CC6DD5}|PaymentService.Domain\\PaymentService.Domain.csproj|solutionrelative:paymentservice.domain\\entities\\paymenttransaction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2AF5012-3717-4D6C-9C07-FF0421CC6DD5}|PaymentService.Domain\\PaymentService.Domain.csproj|d:\\work\\paymentservice\\paymentservice.domain\\enum\\paymentstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F2AF5012-3717-4D6C-9C07-FF0421CC6DD5}|PaymentService.Domain\\PaymentService.Domain.csproj|solutionrelative:paymentservice.domain\\enum\\paymentstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1788AAC4-1F0D-48B8-8A42-060FF4C4B248}|PaymentService.Persistence\\PaymentService.Persistence.csproj|d:\\work\\paymentservice\\paymentservice.persistence\\repositories\\paymenttransactionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1788AAC4-1F0D-48B8-8A42-060FF4C4B248}|PaymentService.Persistence\\PaymentService.Persistence.csproj|solutionrelative:paymentservice.persistence\\repositories\\paymenttransactionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1788AAC4-1F0D-48B8-8A42-060FF4C4B248}|PaymentService.Persistence\\PaymentService.Persistence.csproj|d:\\work\\paymentservice\\paymentservice.persistence\\context\\paymentdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1788AAC4-1F0D-48B8-8A42-060FF4C4B248}|PaymentService.Persistence\\PaymentService.Persistence.csproj|solutionrelative:paymentservice.persistence\\context\\paymentdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|d:\\work\\paymentservice\\paymentservice.application\\paymentservice.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{8EE968BF-74ED-42C9-9564-5829E55890FF}|PaymentService.Application\\PaymentService.Application.csproj|solutionrelative:paymentservice.application\\paymentservice.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F2AF5012-3717-4D6C-9C07-FF0421CC6DD5}|PaymentService.Domain\\PaymentService.Domain.csproj|d:\\work\\paymentservice\\paymentservice.domain\\paymentservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F2AF5012-3717-4D6C-9C07-FF0421CC6DD5}|PaymentService.Domain\\PaymentService.Domain.csproj|solutionrelative:paymentservice.domain\\paymentservice.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "KashierPaymentService.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Infrastructure\\Services\\KashierPaymentService.cs",
+              "RelativeDocumentMoniker": "PaymentService.Infrastructure\\Services\\KashierPaymentService.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Infrastructure\\Services\\KashierPaymentService.cs",
+              "RelativeToolTip": "PaymentService.Infrastructure\\Services\\KashierPaymentService.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAgwEcAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T18:20:51.114Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PaymentController.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Api\\Controllers\\PaymentController.cs",
+              "RelativeDocumentMoniker": "PaymentService.Api\\Controllers\\PaymentController.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Api\\Controllers\\PaymentController.cs",
+              "RelativeToolTip": "PaymentService.Api\\Controllers\\PaymentController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-13T09:23:07.537Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CreatePaymentRequest.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Requests\\CreatePaymentRequest.cs",
+              "RelativeDocumentMoniker": "PaymentService.Application\\DTOs\\Requests\\CreatePaymentRequest.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Requests\\CreatePaymentRequest.cs",
+              "RelativeToolTip": "PaymentService.Application\\DTOs\\Requests\\CreatePaymentRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-12T18:12:04.242Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "KashierPaymentSessionRequest.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionRequest.cs",
+              "RelativeDocumentMoniker": "PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionRequest.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionRequest.cs",
+              "RelativeToolTip": "PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionRequest.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABAAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-13T08:39:59.8Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CustomerDto.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Kashier\\CustomerDto.cs",
+              "RelativeDocumentMoniker": "PaymentService.Application\\DTOs\\Kashier\\CustomerDto.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Kashier\\CustomerDto.cs",
+              "RelativeToolTip": "PaymentService.Application\\DTOs\\Kashier\\CustomerDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-13T09:09:49.254Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "PaymentService.Api\\appsettings.json",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Api\\appsettings.json",
+              "RelativeToolTip": "PaymentService.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-07-12T17:49:54.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "KashierPaymentSessionResponse.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionResponse.cs",
+              "RelativeDocumentMoniker": "PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionResponse.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionResponse.cs",
+              "RelativeToolTip": "PaymentService.Application\\DTOs\\Kashier\\KashierPaymentSessionResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-13T08:44:37.779Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Api\\Program.cs",
+              "RelativeDocumentMoniker": "PaymentService.Api\\Program.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Api\\Program.cs",
+              "RelativeToolTip": "PaymentService.Api\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T18:37:34.49Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CreatePaymentResponse.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Responses\\CreatePaymentResponse.cs",
+              "RelativeDocumentMoniker": "PaymentService.Application\\DTOs\\Responses\\CreatePaymentResponse.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\DTOs\\Responses\\CreatePaymentResponse.cs",
+              "RelativeToolTip": "PaymentService.Application\\DTOs\\Responses\\CreatePaymentResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-12T18:13:07.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IPaymentService.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\Interfaces\\IPaymentService.cs",
+              "RelativeDocumentMoniker": "PaymentService.Application\\Interfaces\\IPaymentService.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\Interfaces\\IPaymentService.cs",
+              "RelativeToolTip": "PaymentService.Application\\Interfaces\\IPaymentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T18:18:33.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "KashierSettings.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\Common\\Configurations\\KashierSettings.cs",
+              "RelativeDocumentMoniker": "PaymentService.Application\\Common\\Configurations\\KashierSettings.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\Common\\Configurations\\KashierSettings.cs",
+              "RelativeToolTip": "PaymentService.Application\\Common\\Configurations\\KashierSettings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T18:30:04.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PaymentTransaction.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Domain\\Entities\\PaymentTransaction.cs",
+              "RelativeDocumentMoniker": "PaymentService.Domain\\Entities\\PaymentTransaction.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Domain\\Entities\\PaymentTransaction.cs",
+              "RelativeToolTip": "PaymentService.Domain\\Entities\\PaymentTransaction.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAUwA8AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T18:51:21.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PaymentStatus.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Domain\\Enum\\PaymentStatus.cs",
+              "RelativeDocumentMoniker": "PaymentService.Domain\\Enum\\PaymentStatus.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Domain\\Enum\\PaymentStatus.cs",
+              "RelativeToolTip": "PaymentService.Domain\\Enum\\PaymentStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T19:34:21.217Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PaymentTransactionRepository.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Persistence\\Repositories\\PaymentTransactionRepository.cs",
+              "RelativeDocumentMoniker": "PaymentService.Persistence\\Repositories\\PaymentTransactionRepository.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Persistence\\Repositories\\PaymentTransactionRepository.cs",
+              "RelativeToolTip": "PaymentService.Persistence\\Repositories\\PaymentTransactionRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-12T18:24:15.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PaymentDbContext.cs",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Persistence\\Context\\PaymentDbContext.cs",
+              "RelativeDocumentMoniker": "PaymentService.Persistence\\Context\\PaymentDbContext.cs",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Persistence\\Context\\PaymentDbContext.cs",
+              "RelativeToolTip": "PaymentService.Persistence\\Context\\PaymentDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T20:53:02.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "PaymentService.Application.csproj",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Application\\PaymentService.Application.csproj",
+              "RelativeDocumentMoniker": "PaymentService.Application\\PaymentService.Application.csproj",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Application\\PaymentService.Application.csproj",
+              "RelativeToolTip": "PaymentService.Application\\PaymentService.Application.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-07-11T18:04:08.753Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PaymentService.Domain.csproj",
+              "DocumentMoniker": "D:\\work\\PaymentService\\PaymentService.Domain\\PaymentService.Domain.csproj",
+              "RelativeDocumentMoniker": "PaymentService.Domain\\PaymentService.Domain.csproj",
+              "ToolTip": "D:\\work\\PaymentService\\PaymentService.Domain\\PaymentService.Domain.csproj",
+              "RelativeToolTip": "PaymentService.Domain\\PaymentService.Domain.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-07-11T12:56:53.063Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
