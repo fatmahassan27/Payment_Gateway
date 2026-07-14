@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+
+namespace PaymentService.Infrastructure.Services
+{
+    public class SignatureValidator
+    {
+        public bool ValidateSignature(string requestBody,string receivedSignature ,string secretKey)
+        {
+            using JsonDocument document = JsonDocument.Parse(requestBody);
+            var data = document.RootElement.GetProperty("data");
+            var signatureKeys = data.GetProperty("signatureKeys");
+            var builder = new StringBuilder();
+            foreach(var key in signatureKeys.EnumerateArray())
+            {
+                string propertyName = key.GetString()!;
+                if(data.TryGetProperty(propertyName,out var value))
+                {
+                    builder.Append($"{propertyName}={value}&");
+                }
+            }
+            if(builder.Length>0)
+                builder.Length--;
+
+            using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secretKey));
+            var hash = hmac.ComputeHash(Encoding.UTF8.GetBytes(builder.ToString()));
+            var computedSignature = BitConverter.ToString(hash).Replace("-", "").ToLower();
+            return computedSignature == receivedSignature.ToLower();
+
+        }
+    }
+}

@@ -3,7 +3,10 @@ using PaymentService.Application.Common.Configurations;
 using PaymentService.Application.DTOs.Kashier;
 using PaymentService.Application.DTOs.Requests;
 using PaymentService.Application.DTOs.Responses;
+using PaymentService.Application.DTOs.Webhook;
 using PaymentService.Application.Interfaces;
+using PaymentService.Domain.Entities;
+using PaymentService.Domain.Enum;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,7 +28,7 @@ namespace PaymentService.Infrastructure.Services
 
             _httpClient.BaseAddress = new Uri(_settings.BaseUrl);
         }
-        public async Task<CreatePaymentResponse> CreatePaymentAsync(CreatePaymentRequest request)
+        public async Task<CreatePaymentResponse> CreatePaymentSessionAsync(CreatePaymentRequest request)
         {
             try
             {
@@ -59,41 +62,50 @@ namespace PaymentService.Infrastructure.Services
                     }
                 };
 
-                var response = await _httpClient.PostAsJsonAsync("v3/payment/sessions", paymentRequest);
-
-
-
-
-                //if (!response.IsSuccessStatusCode)
-                //{
-                //    var error = await response.Content.ReadAsStringAsync();
-
-                //    return new CreatePaymentResponse
-                //    {
-                //        Success = false,
-                //        Message = error
-                //    };
-                //}
+                var response = await _httpClient.PostAsJsonAsync("v3/payment/sessions",paymentRequest);
                 var responseBody = await response.Content.ReadAsStringAsync();
-
+                
                 if (!response.IsSuccessStatusCode)
                 {
-                    throw new Exception(responseBody);
+                    return new CreatePaymentResponse
+                    {
+                        Success = false,
+                        Message = responseBody
+                    };
                 }
+              
                 var result = await response.Content.ReadFromJsonAsync<KashierPaymentSessionResponse>();
-
-
+                var transaction = new PaymentTransaction
+                {
+                    OrderId = request.OrderId,
+                    Amount = request.Amount,
+                    Currency = request.Currency,
+                    SessionId = result?.Id ?? "",
+                    MerchantReference = result?.Id ?? "",
+                    PaymentUrl = result?.SessionUrl ?? "",
+                    PaymentStatus = PaymentStatus.Pending,
+                    CreatedDate = DateTime.UtcNow
+                };
+                // _context.PaymentTransactions.Add(transaction);
+                // await _context.SaveChangesAsync();
                 return new CreatePaymentResponse
                 {
                     Success = true,
                     PaymentUrl = result?.SessionUrl ?? "",
+                    SessionId = result?.Id ?? "",
+                    Status = result?.Status ?? "",
                     Message = "Payment session created successfully."
                 };
             }
-            catch (Exception ex)
+            catch(Exception)
             {
-                throw new Exception(ex.ToString());
+                throw;
             }
+        }
+
+        public Task HandleWebhookAsync(KashierWebhookRequest request)
+        {
+            throw new NotImplementedException();
         }
     }
 }

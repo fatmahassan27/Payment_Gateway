@@ -17,10 +17,10 @@ namespace PaymentService.Api.Controllers
             _paymentService = paymentService;
         }
         [HttpPost("create")]
-        public async Task<IActionResult> CreatePayment(CreatePaymentRequest request)
+        public async Task<IActionResult> CreatePaymentSession(CreatePaymentRequest request)
         {
             
-            var result = await _paymentService.CreatePaymentAsync(request);
+            var result = await _paymentService.CreatePaymentSessionAsync(request);
 
             if (!result.Success)
                 return BadRequest(result);

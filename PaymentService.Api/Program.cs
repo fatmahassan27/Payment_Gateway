@@ -4,6 +4,7 @@ using PaymentService.Application.Common.Configurations;
 using PaymentService.Application.Interfaces;
 using PaymentService.Infrastructure.Services;
 using PaymentService.Persistence.Context;
+using PaymentService.Persistence.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
@@ -15,6 +16,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.Configure<KashierSettings>(builder.Configuration.GetSection("Kashier"));
 builder.Services.AddHttpClient<IPaymentService, KashierPaymentService>();
 builder.Services.AddDbContext<PaymentDbContext>(options=>options.UseSqlServer(builder.Configuration.GetConnectionString("PaymentConnection")));
+builder.Services.AddScoped<IPaymentTransactionRepository,PaymentTransactionRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
