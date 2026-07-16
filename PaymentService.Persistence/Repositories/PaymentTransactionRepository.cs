@@ -30,6 +30,11 @@ namespace PaymentService.Persistence.Repositories
             return await _context.PaymentTransactions.FirstOrDefaultAsync(x => x.OrderId == orderId);
         }
 
+        public async Task SaveChanges()
+        {
+            await _context.SaveChangesAsync();
+        }
+
         public async Task UpdateAsync(PaymentTransaction transaction)
         {
             _context.PaymentTransactions.Update(transaction);

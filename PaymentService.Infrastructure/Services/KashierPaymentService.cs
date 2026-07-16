@@ -20,10 +20,12 @@ namespace PaymentService.Infrastructure.Services
     public class KashierPaymentService : IPaymentService
     {
         private readonly HttpClient _httpClient;
+        private readonly IPaymentTransactionRepository _paymentTransactionRepository;
         private readonly KashierSettings _settings;
-        public KashierPaymentService(HttpClient httpClient,IOptions<KashierSettings> options)
+        public KashierPaymentService(HttpClient httpClient,IOptions<KashierSettings> options,IPaymentTransactionRepository paymentTransactionRepository)
         {
             _httpClient = httpClient;
+            _paymentTransactionRepository = paymentTransactionRepository;
             _settings = options.Value;
 
             _httpClient.BaseAddress = new Uri(_settings.BaseUrl);
@@ -86,8 +88,8 @@ namespace PaymentService.Infrastructure.Services
                     PaymentStatus = PaymentStatus.Pending,
                     CreatedDate = DateTime.UtcNow
                 };
-                // _context.PaymentTransactions.Add(transaction);
-                // await _context.SaveChangesAsync();
+                await _paymentTransactionRepository.AddAsync(transaction);
+                await _paymentTransactionRepository.SaveChanges();
                 return new CreatePaymentResponse
                 {
                     Success = true,

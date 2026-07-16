@@ -1,5 +1,6 @@
 ﻿using PaymentService.Application.DTOs.Requests;
 using PaymentService.Application.DTOs.Responses;
+using PaymentService.Application.DTOs.Webhook;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,8 @@ namespace PaymentService.Application.Interfaces
 {
     public interface IPaymentService
     {
-        Task<CreatePaymentResponse> CreatePaymentAsync(CreatePaymentRequest request);
+        Task<CreatePaymentResponse> CreatePaymentSessionAsync(CreatePaymentRequest request);
+        Task HandleWebhookAsync(KashierWebhookRequest request);
+
     }
 }

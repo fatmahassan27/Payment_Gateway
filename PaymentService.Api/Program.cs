@@ -17,6 +17,7 @@ builder.Services.Configure<KashierSettings>(builder.Configuration.GetSection("Ka
 builder.Services.AddHttpClient<IPaymentService, KashierPaymentService>();
 builder.Services.AddDbContext<PaymentDbContext>(options=>options.UseSqlServer(builder.Configuration.GetConnectionString("PaymentConnection")));
 builder.Services.AddScoped<IPaymentTransactionRepository,PaymentTransactionRepository>();
+builder.Services.AddScoped<ISignatureValidator,SignatureValidator>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

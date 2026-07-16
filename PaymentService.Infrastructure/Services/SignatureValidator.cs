@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PaymentService.Application.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace PaymentService.Infrastructure.Services
 {
-    public class SignatureValidator
+    public class SignatureValidator : ISignatureValidator
     {
         public bool ValidateSignature(string requestBody,string receivedSignature ,string secretKey)
         {
@@ -21,7 +22,8 @@ namespace PaymentService.Infrastructure.Services
                 string propertyName = key.GetString()!;
                 if(data.TryGetProperty(propertyName,out var value))
                 {
-                    builder.Append($"{propertyName}={value}&");
+                    // builder.Append($"{propertyName}={value}&");
+                    builder.Append($"{propertyName}={value.ToString()}&");
                 }
             }
             if(builder.Length>0)
@@ -30,7 +32,8 @@ namespace PaymentService.Infrastructure.Services
             using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secretKey));
             var hash = hmac.ComputeHash(Encoding.UTF8.GetBytes(builder.ToString()));
             var computedSignature = BitConverter.ToString(hash).Replace("-", "").ToLower();
-            return computedSignature == receivedSignature.ToLower();
+            //  return computedSignature == receivedSignature.ToLower();
+            return string.Equals(computedSignature,receivedSignature,StringComparison.OrdinalIgnoreCase);
 
         }
     }
