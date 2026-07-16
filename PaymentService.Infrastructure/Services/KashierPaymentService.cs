@@ -47,6 +47,18 @@ namespace PaymentService.Infrastructure.Services
                 _httpClient.DefaultRequestHeaders.Add("Authorization", _settings.SecretKey);
                 _httpClient.DefaultRequestHeaders.Add("api-key", _settings.ApiKey);
 
+                var existingTransaction =await _paymentTransactionRepository.GetPendingByOrderIdAsync(request.OrderId);
+                if (existingTransaction != null)
+                {
+                    return new CreatePaymentResponse
+                    {
+                        Success = true,
+                        PaymentUrl = existingTransaction.PaymentUrl,
+                        SessionId = existingTransaction.SessionId,
+                        Status = "PENDING",
+                        Message = "Existing payment session returned."
+                    };
+                }
                 var paymentRequest = new KashierPaymentSessionRequest
                 {
                     PaymentType = "credit",

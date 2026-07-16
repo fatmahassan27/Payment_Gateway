@@ -10,5 +10,6 @@ namespace PaymentService.Application.Interfaces
 
         Task UpdateAsync(PaymentTransaction transaction);
         Task SaveChanges();
+        Task<PaymentTransaction?> GetPendingByOrderIdAsync(int orderId);
     }
 }

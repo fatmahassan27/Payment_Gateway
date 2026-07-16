@@ -47,12 +47,29 @@ namespace PaymentService.Api.Controllers
             {
                 return NotFound("Transaction not found.");
             }
-            transaction.PaymentStatus  = request.Data.Status.Equals("SUCCESS", StringComparison.OrdinalIgnoreCase)? PaymentStatus.Paid: PaymentStatus.Failed; transaction.TransactionId = request.Data.TransactionId;
+            if (!string.IsNullOrEmpty(transaction.TransactionId) &&
+                transaction.TransactionId == request.Data.TransactionId)
+            {
+                return Ok("Webhook already processed.");
+            }
+            // transaction.PaymentStatus  = request.Data.Status.Equals("SUCCESS", StringComparison.OrdinalIgnoreCase)? PaymentStatus.Paid: PaymentStatus.Failed; transaction.TransactionId = request.Data.TransactionId;
+            transaction.PaymentStatus = MapPaymentStatus(request.Data.Status);
             transaction.KashierOrderId = request.Data.KashierOrderId;
             transaction.PaymentMethod  = request.Data.Method;
             transaction.UpdatedDate    = DateTime.UtcNow;
             await _paymentTransactionRepository.UpdateAsync(transaction);
             return Ok();
+        }
+        private static PaymentStatus MapPaymentStatus(string status)
+        {
+            return status.ToUpperInvariant() switch
+            {
+                "SUCCESS" => PaymentStatus.Paid,
+                "FAILED" => PaymentStatus.Failed,
+                "PENDING" => PaymentStatus.Pending,
+                "CANCELLED" => PaymentStatus.Cancelled,
+                _ => PaymentStatus.Pending
+            };
         }
     }
 }
