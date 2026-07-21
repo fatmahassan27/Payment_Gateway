@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+*.user
+.vs/
+*.suo
+appsettings.Production.json
+appsettings.Local.json
+*.pfx
+*.key
