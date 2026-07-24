@@ -1,16 +1,20 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using PaymentService.Application.DTOs.Webhook;
 using PaymentService.Application.Interfaces;
 using PaymentService.Domain.Enum;
 using PaymentService.Infrastructure.Services;
+using System.Diagnostics;
 using System.Text.Json;
 
 namespace PaymentService.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [EnableRateLimiting("webhook")]
     public class PaymentWebhookController : ControllerBase
     {
         private readonly IPaymentTransactionRepository _paymentTransactionRepository;
@@ -37,8 +41,6 @@ namespace PaymentService.Api.Controllers
             if (string.IsNullOrWhiteSpace(requestBody))
                 return BadRequest("Empty webhook body.");
             var receivedSignature = signature ?? string.Empty;
-
-            // var receivedSignature = Request.Headers["X-Kashier-Signature"].ToString();
             var secretKey = _configuration["Kashier:SecretKey"];
             var isValid = _signatureValidator.ValidateSignature(requestBody, receivedSignature, secretKey!);
             if (!isValid)
@@ -61,13 +63,14 @@ namespace PaymentService.Api.Controllers
             {
                 return Ok("Webhook already processed.");
             }
+
             // transaction.PaymentStatus  = request.Data.Status.Equals("SUCCESS", StringComparison.OrdinalIgnoreCase)? PaymentStatus.Paid: PaymentStatus.Failed; transaction.TransactionId = request.Data.TransactionId;
             transaction.PaymentStatus = MapPaymentStatus(request.Data.Status);
             transaction.KashierOrderId = request.Data.KashierOrderId;
             transaction.PaymentMethod = request.Data.Method;
             transaction.UpdatedDate = DateTime.UtcNow;
             await _paymentTransactionRepository.UpdateAsync(transaction);
-            return Ok();
+            return Ok("Webhook already processed");
         }
         private static PaymentStatus MapPaymentStatus(string status)
         {
