@@ -11,6 +11,7 @@ namespace PaymentService.Domain.Entities
     {
         [Key]
         public int Id { get; set; }
+        public int UserId { get; set; }
         public decimal Amount { get; set; }
         public string Currency { get; set; } = "EGP";
         public bool IsPaid { get; set; }

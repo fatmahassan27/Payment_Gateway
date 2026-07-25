@@ -33,7 +33,7 @@ namespace PaymentService.Infrastructure.Services
 
             _httpClient.BaseAddress = new Uri(_settings.BaseUrl);
         }
-        public async Task<CreatePaymentResponse> CreatePaymentSessionAsync(CreatePaymentRequest request)
+        public async Task<CreatePaymentResponse> CreatePaymentSessionAsync(CreatePaymentRequest request,int authenticatedUserId)
         {
             try
             {
@@ -52,6 +52,14 @@ namespace PaymentService.Infrastructure.Services
 
                 var order = await _orderRepository.GetByIdAsync(request.OrderId);
                 if (order == null)
+                {
+                    return new CreatePaymentResponse
+                    {
+                        Success = false,
+                        Message = "Order not found."
+                    };
+                }
+                if (order.UserId != authenticatedUserId)
                 {
                     return new CreatePaymentResponse
                     {
@@ -119,7 +127,7 @@ namespace PaymentService.Infrastructure.Services
                     MerchantReference = result?.Id ?? "",
                     PaymentUrl = result?.SessionUrl ?? "",
                     PaymentStatus = PaymentStatus.Pending,
-                    CreatedDate = DateTime.UtcNow
+                    CreatedDate = DateTime.Now
                 };
                 await _paymentTransactionRepository.AddAsync(transaction);
                 await _paymentTransactionRepository.SaveChanges();

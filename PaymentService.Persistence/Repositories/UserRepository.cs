@@ -26,8 +26,7 @@ namespace PaymentService.Persistence.Repositories
 
         public  async Task<User?> GetByEmailAsync(string email)
         {
-            var normalized = email.Trim().ToLowerInvariant();
-            return await _dbContext.Users.FirstOrDefaultAsync(x => x.Email == normalized);
+            return await _dbContext.Users.FirstOrDefaultAsync(a=>a.Email == email);
         }
     }
 }

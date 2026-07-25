@@ -39,7 +39,7 @@ namespace PaymentService.Infrastructure.Services
 
             var token = new JwtSecurityToken(
                 issuer: _settings.Value.Issuer,
-                audience: _settings.Value.Issuer,
+                audience: _settings.Value.Audience,
                 claims: claims,
                 expires: DateTime.UtcNow.AddMinutes(_settings.Value.ExpiryMinutes),
                 signingCredentials: credentials);

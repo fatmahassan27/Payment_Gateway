@@ -11,7 +11,7 @@ namespace PaymentService.Application.Interfaces
 {
     public interface IPaymentService
     {
-        Task<CreatePaymentResponse> CreatePaymentSessionAsync(CreatePaymentRequest request);
+        Task<CreatePaymentResponse> CreatePaymentSessionAsync(CreatePaymentRequest request, int authenticateUserId);
         Task HandleWebhookAsync(KashierWebhookRequest request);
 
     }
