@@ -48,15 +48,26 @@ namespace PaymentService.Persistence.Repositories
 
         public async Task<int> TryApplyWebhookUpdateAsync(int orderId, string newTransactionId, PaymentStatus status, string kashierOrderId, string paymentMethod)
         {
-            return await _context.PaymentTransactions
-                           .Where(x => x.OrderId == orderId &&
-                                       (x.TransactionId == null || x.TransactionId != newTransactionId))
-                           .ExecuteUpdateAsync(setters => setters
-                               .SetProperty(x => x.PaymentStatus, status)
-                               .SetProperty(x => x.TransactionId, newTransactionId)
-                               .SetProperty(x => x.KashierOrderId, kashierOrderId)
-                               .SetProperty(x => x.PaymentMethod, paymentMethod)
-                               .SetProperty(x => x.UpdatedDate, DateTime.UtcNow));
+            await using var dbTransaction = await _context.Database.BeginTransactionAsync();
+            var rowsAffected = await _context.PaymentTransactions
+                .Where(x => x.OrderId == orderId &&
+                            (x.TransactionId == null || x.TransactionId != newTransactionId))
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(x => x.PaymentStatus, status)
+                    .SetProperty(x => x.TransactionId, newTransactionId)
+                    .SetProperty(x => x.KashierOrderId, kashierOrderId)
+                    .SetProperty(x => x.PaymentMethod, paymentMethod)
+                    .SetProperty(x => x.UpdatedDate, DateTime.UtcNow));
+
+            if (rowsAffected > 0 && status == PaymentStatus.Paid)
+            {
+                await _context.Orders
+                    .Where(o => o.Id == orderId)
+                    .ExecuteUpdateAsync(setters => setters.SetProperty(o => o.IsPaid, true));
+            }
+
+            await dbTransaction.CommitAsync();
+            return rowsAffected;
         }
     }
 }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using PaymentService.Application.DTOs;
 using PaymentService.Application.DTOs.Webhook;
 using PaymentService.Application.Interfaces;
 using PaymentService.Domain.Enum;
@@ -39,26 +40,26 @@ namespace PaymentService.Api.Controllers
                 requestBody = await reader.ReadToEndAsync();
             }
             if (string.IsNullOrWhiteSpace(requestBody))
-                return BadRequest("Empty webhook body.");
+                return BadRequest(Error("Empty webhook body.", "EMPTY_BODY"));
 
             var receivedSignature = signature ?? string.Empty;
             var secretKey = _configuration["Kashier:SecretKey"];
             var isValid = _signatureValidator.ValidateSignature(requestBody, receivedSignature, secretKey!);
 
             if (!isValid)
-                return Unauthorized();
+                return Unauthorized(Error("Invalid webhook signature.", "INVALID_SIGNATURE"));
 
             if (request?.Data == null)
-                return BadRequest("Malformed webhook payload.");
+                return BadRequest(Error("Malformed webhook payload.", "MALFORMED_PAYLOAD"));
 
             if (!int.TryParse(request.Data.MerchantOrderId, out int orderId))
             {
-                return BadRequest("Invalid Merchant Order Id.");
+                return BadRequest(Error("Invalid Merchant Order Id.", "INVALID_ORDER_ID"));
             }
             var transaction = await _paymentTransactionRepository.GetByOrderIdAsync(orderId);
             if (transaction == null)
             {
-                return NotFound("Transaction not found.");
+                return NotFound(Error("Transaction not found.", "TRANSACTION_NOT_FOUND"));
             }
             var rowsAffected = await _paymentTransactionRepository.TryApplyWebhookUpdateAsync(
                orderId,
@@ -69,10 +70,20 @@ namespace PaymentService.Api.Controllers
 
             if (rowsAffected == 0)
             {
-                return Ok("Webhook already processed.");
+                return Ok(new { success = true, message = "Webhook already processed." });
             }
-           
-            return Ok();
+
+            return Ok(new { success = true, message = "Webhook processed successfully." });
+        }
+        private static ApiErrorResponse Error(string message, string errorCode)
+        {
+            return new ApiErrorResponse
+            {
+                Success = false,
+                Message = message,
+                ErrorCode = errorCode,
+                TraceId = Activity.Current?.Id ?? System.Diagnostics.Trace.CorrelationManager.ActivityId.ToString()
+            };
         }
         private static PaymentStatus MapPaymentStatus(string status)
         {
