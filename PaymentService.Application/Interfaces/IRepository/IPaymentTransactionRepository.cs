@@ -1,4 +1,5 @@
 ﻿using PaymentService.Domain.Entities;
+using PaymentService.Domain.Enum;
 
 namespace PaymentService.Application.Interfaces
 {
@@ -11,5 +12,6 @@ namespace PaymentService.Application.Interfaces
         Task UpdateAsync(PaymentTransaction transaction);
         Task SaveChanges();
         Task<PaymentTransaction?> GetPendingByOrderIdAsync(int orderId);
+        Task<int> TryApplyWebhookUpdateAsync(int orderId,string newTransactionId,PaymentStatus status,string kashierOrderId,string paymentMethod);
     }
 }

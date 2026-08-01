@@ -45,5 +45,18 @@ namespace PaymentService.Persistence.Repositories
         {
             return await _context.PaymentTransactions.FirstOrDefaultAsync(x =>x.OrderId == orderId &&x.PaymentStatus == PaymentStatus.Pending);
         }
+
+        public async Task<int> TryApplyWebhookUpdateAsync(int orderId, string newTransactionId, PaymentStatus status, string kashierOrderId, string paymentMethod)
+        {
+            return await _context.PaymentTransactions
+                           .Where(x => x.OrderId == orderId &&
+                                       (x.TransactionId == null || x.TransactionId != newTransactionId))
+                           .ExecuteUpdateAsync(setters => setters
+                               .SetProperty(x => x.PaymentStatus, status)
+                               .SetProperty(x => x.TransactionId, newTransactionId)
+                               .SetProperty(x => x.KashierOrderId, kashierOrderId)
+                               .SetProperty(x => x.PaymentMethod, paymentMethod)
+                               .SetProperty(x => x.UpdatedDate, DateTime.UtcNow));
+        }
     }
 }

@@ -19,24 +19,17 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
-options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-{
-    Name = "Authorization",
-    Type = SecuritySchemeType.Http,
-    Scheme = "Bearer",
-    BearerFormat = "JWT",
-    In = ParameterLocation.Header,
-    Description = "JWT from /api/auth/login or /api/auth/register. Enter as: Bearer {token}"
-});
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "JWT from /api/auth/login or /api/auth/register. Enter as: Bearer {token}"
+    });
     options.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "ApiKey" }
-            },
-            Array.Empty<string>()
-        },
         {
             new OpenApiSecurityScheme
             {
@@ -49,11 +42,11 @@ options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
 builder.Services.Configure<KashierSettings>(builder.Configuration.GetSection("Kashier"));
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddHttpClient<IPaymentService, KashierPaymentService>();
-builder.Services.AddDbContext<PaymentDbContext>(options=>options.UseSqlServer(builder.Configuration.GetConnectionString("PaymentConnection")));
-builder.Services.AddScoped<IPaymentTransactionRepository,PaymentTransactionRepository>();
-builder.Services.AddScoped<IOrderRepository,OrderRepository>();
-builder.Services.AddScoped<ISignatureValidator,PaymentService.Infrastructure.Services.SignatureValidator>();
-builder.Services.AddScoped<IUserRepository,UserRepository>();
+builder.Services.AddDbContext<PaymentDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("PaymentConnection")));
+builder.Services.AddScoped<IPaymentTransactionRepository, PaymentTransactionRepository>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<ISignatureValidator, PaymentService.Infrastructure.Services.SignatureValidator>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddSingleton<IPasswordhasher, Passwordhasher>();
 builder.Services.AddSingleton<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
@@ -118,4 +111,3 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.Run();
-
