@@ -12,6 +12,7 @@ namespace PaymentService.Application.Interfaces
     {
         Task<AuthResponseDTO> Register(RegisterRequestDTO request);
         Task<AuthResponseDTO> Login(LoginRequestDTO request);
+        Task<AuthResponseDTO> Refresh(RefreshRequestDTO request);
 
 
     }

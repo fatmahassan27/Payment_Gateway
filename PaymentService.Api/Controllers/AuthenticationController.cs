@@ -45,5 +45,15 @@ namespace PaymentService.Api.Controllers
             return Ok(response);
 
         }
+        [HttpPost("Refresh")]
+        public async Task<IActionResult> Refresh(RefreshRequestDTO request)
+        {
+            var response = await _authenticationService.Refresh(request);
+
+            if (!response.Success)
+                return Unauthorized(response);
+
+            return Ok(response);
+        }
     }
 }

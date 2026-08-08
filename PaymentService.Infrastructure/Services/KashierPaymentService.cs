@@ -127,6 +127,7 @@ namespace PaymentService.Infrastructure.Services
                     MerchantReference = result?.Id ?? "",
                     PaymentUrl = result?.SessionUrl ?? "",
                     PaymentStatus = PaymentStatus.Pending,
+                    CustomerEmail = request.CustomerEmail,
                     CreatedDate = DateTime.Now
                 };
                 await _paymentTransactionRepository.AddAsync(transaction);

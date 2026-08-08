@@ -11,5 +11,7 @@ namespace PaymentService.Application.Interfaces.IRepository
     {
         Task<User?> GetByEmailAsync(string email);
         Task AddAsync(User user);
+        Task<User?> GetByRefreshTokenAsync(string refreshToken);
+        Task UpdateAsync(User user);
     }
 }

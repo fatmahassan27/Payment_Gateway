@@ -22,9 +22,9 @@ namespace PaymentService.Domain.Entities
         public DateTime CreatedDate { get; set; }
         public DateTime? UpdatedDate { get; set; }
         public string TransactionId { get; set; } = string.Empty;
-
         public string KashierOrderId { get; set; } = string.Empty;
-
         public string PaymentMethod { get; set; } = string.Empty;
+        public string CustomerEmail { get; set; } = string.Empty;
+
     }
 }

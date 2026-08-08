@@ -26,7 +26,24 @@ namespace PaymentService.Persistence.Repositories
 
         public  async Task<User?> GetByEmailAsync(string email)
         {
-            return await _dbContext.Users.FirstOrDefaultAsync(a=>a.Email == email);
+            var normalized = email.Trim().ToLowerInvariant();
+            return await _dbContext.Users.FirstOrDefaultAsync(a => a.Email == normalized);
+        }
+
+        public async  Task<User?> GetByRefreshTokenAsync(string refreshToken)
+        {
+            return await _dbContext.Users.FirstOrDefaultAsync(u => u.RefreshToken == refreshToken);
+        }
+
+        public async Task UpdateAsync(User user)
+        {
+             var exsistingUser = await _dbContext.Users.FirstOrDefaultAsync(u => u.Id == user.Id);
+            if (exsistingUser==null)
+            {
+                return ; 
+            }else
+                _dbContext.Users.Update(user);
+            await _dbContext.SaveChangesAsync();
         }
     }
 }
